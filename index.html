@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeSpot Roma Sud</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#090b10" />
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#090b10; color:#f3f5f8; padding:20px; }
+    .card { background:#131824; border:1px solid #242d42; border-radius:14px; padding:16px; margin-bottom:14px; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; background:#1c263b; color:#9ec5ff; }
+    button { background:#3b82f6; color:#fff; border:0; border-radius:10px; padding:10px 14px; font-weight:600; cursor:pointer; margin-right:8px; margin-top:8px; }
+    .zone { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #1f2738; }
+    .zone:last-child { border-bottom:0; }
+  </style>
+</head>
+<body>
+  <span class="pill">Stagione 0 · Beta (Solo Badge Fondatore)</span>
+  <h1 style="margin:10px 0 6px;">SafeSpot Roma Sud</h1>
+  <p style="color:#9aa6bd; margin-top:0;">Prototipo PWA locale · 14 giorni storico · segnalazioni rapide</p>
+
+  <div class="card">
+    <strong>Segnalazione rapida</strong><br />
+    <button onclick="addReport('Zona tranquilla')">Zona tranquilla</button>
+    <button onclick="addReport('Tanta gente')">Tanta gente</button>
+    <button onclick="addReport('Polizia')">Polizia</button>
+    <p id="status" style="color:#86efac; margin-bottom:0;">Pronto per il test locale.</p>
+  </div>
+
+  <div class="card">
+    <strong>Zone monitorate (esempio)</strong>
+    <div class="zone"><span>EUR / Laghetto</span><span>Verde</span></div>
+    <div class="zone"><span>Garbatella / Ostiense</span><span>Giallo</span></div>
+    <div class="zone"><span>San Giovanni / Appio</span><span>Verde</span></div>
+    <div class="zone"><span>Tor Bella / Anagnina</span><span>Grigio</span></div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    function addReport(type) {
+      document.getElementById('status').textContent = 'Segnalazione registrata in locale: ' + type;
+    }
+  </script>
+</body>
+</html>
